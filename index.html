@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vincent van Gogh | Digital Canvas | Birlikte Web Özel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,300;1,700&family=Montserrat:wght@200;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0d; /* Ultra Koyu Arka Plan */
+            --text-light: #f4f1ea; /* Krem Rengi Yazı */
+            --accent-gold: #c5a059; /* Van Gogh Sarısı / Altın */
+            --card-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            --transition-slow: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Dramatik Nav --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(10,11,13,0.8), transparent);
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-style: italic; font-weight: 700; letter-spacing: -1px; }
+        .logo span { color: var(--accent-gold); }
+        .menu-btn { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--accent-gold); }
+
+        /* --- Hero / Parallax Header --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg') no-repeat center/cover;
+            background-attachment: fixed; /* Parallax Efekti */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); /* Karartma Katmanı */
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+        }
+
+        .hero-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1;
+        }
+
+        .hero-title p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-top: 20px;
+            color: var(--accent-gold);
+        }
+
+        /* --- Showpiece Gallery (Devasa Eserler) --- */
+        #gallery { padding: 150px 0; }
+
+        .artwork-block {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-bottom: 150px;
+        }
+
+        .artwork-container {
+            width: 80%;
+            height: 80vh;
+            background: #111;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition-slow);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .artwork-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 2s ease;
+        }
+
+        /* Hover: Görüntüyü hafifçe büyüt */
+        .artwork-container:hover .artwork-img {
+            transform: scale(1.08);
+        }
+
+        /* Dramatik Yazı Kaplaması (Hover) */
+        .artwork-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition-slow);
+        }
+
+        .artwork-container:hover .artwork-overlay {
+            opacity: 1;
+        }
+
+        .artwork-overlay h3 { font-family: 'Playfair Display', serif; font-size: 3rem; font-style: italic; margin-bottom: 10px; }
+        .artwork-overlay p { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; color: var(--accent-gold); }
+
+        /* --- Van Gogh Sözü (Sanatsal Ara) --- */
+        .quote-section {
+            padding: 200px 50px;
+            text-align: center;
+            background-color: #0f1114;
+        }
+
+        .quote-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 300;
+            font-style: italic;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--accent-gold);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 100px;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            opacity: 0.5;
+            text-transform: uppercase;
+        }
+
+        /* --- Smooth Reveal --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition-slow);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 992px) {
+            .hero-title h1 { font-size: 4rem; }
+            .artwork-container { width: 95%; height: 60vh; }
+            .artwork-overlay h3 { font-size: 2rem; }
+            nav { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">V. <span>Van Gogh</span></div>
+        <div class="menu-btn">Works</div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-title">
+            <span style="text-transform: uppercase; letter-spacing: 4px; font-size: 0.8rem; color:#fff;">Post-Impressionism</span>
+            <h1 class="reveal">The Starry Night</h1>
+            <p class="reveal">Arles, 1889</p>
+        </div>
+    </header>
+
+    <section id="gallery">
+        
+        <div class="artwork-block">
+            <div class="artwork-container reveal">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Vincent_Willem_van_Gogh_127.jpg/1280px-Vincent_Willem_van_Gogh_127.jpg" alt="Sunflowers" class="artwork-img">
+                <div class="artwork-overlay">
+                    <h3>Sunflowers</h3>
+                    <p>Ölçek: 92 cm x 73 cm, 1888</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="artwork-block">
+            <div class="artwork-container reveal">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg/1280px-Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg" alt="Self Portrait" class="artwork-img">
+                <div class="artwork-overlay">
+                    <h3>Self-Portrait</h3>
+                    <p>Saint-Rémy, 1889</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="artwork-block">
+            <div class="artwork-container reveal">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Vincent_van_Gogh_-_Wheatfield_with_crows_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_Wheatfield_with_crows_-_Google_Art_Project.jpg" alt="Wheatfield" class="artwork-img">
+                <div class="artwork-overlay">
+                    <h3>Wheatfield</h3>
+                    <p>with Crows, 1890</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="quote-section">
+        <div class="container">
+            <h2 class="reveal">"Çizmeyi ve boyamayı hayal ediyorum, sonra hayalimi boyuyorum."</h2>
+        </div>
+    </section>
+
+    <footer>
+        <p>ELITE DIGITAL ARTIST PORTFOLIO &copy; 2026 BY BIRLIKTE WEB STUDIO</p>
+        <p style="margin-top: 10px; color: var(--accent-gold);">Vincent van Gogh Foundation, Amsterdam</p>
+    </footer>
+
+    <script>
+        // Smooth Reveal Logic
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
